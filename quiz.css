@@ -1029,3 +1029,66 @@ h1.page-title {
   font-size: clamp(1rem, 3dvh, 1.6rem);
   border-width: 3px;
 }
+/* ============================================================
+   type-your-name round (unit 1c)
+   ============================================================ */
+.prompt-word.q {
+  font-size: clamp(2rem, 6.4dvh, 3.6rem);
+}
+.bottom.top {
+  align-items: flex-start;
+  padding-top: clamp(10px, 4dvh, 40px);
+}
+.name-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 4dvh, 36px);
+  width: 100%;
+}
+.name-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+}
+.name-lead {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(2rem, 6.6dvh, 4rem);
+  color: var(--ink);
+}
+.name-input {
+  width: min(70vw, 520px);
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(2rem, 6.6dvh, 4rem);
+  text-align: center;
+  color: var(--ink);
+  background: #fff;
+  border: 5px solid var(--wood-dark);
+  border-radius: 18px;
+  padding: 8px 16px;
+  box-shadow: inset 0 3px 0 rgba(0, 0, 0, 0.1), 0 4px 0 var(--wood-shadow);
+  outline: none;
+  -webkit-user-select: text;
+  user-select: text;
+  animation: pulseBorder 1.2s ease-in-out infinite;
+}
+.name-input:focus {
+  border-color: #2e7d32;
+  animation: none;
+}
+@keyframes pulseBorder {
+  0%, 100% { border-color: var(--wood-dark); }
+  50% { border-color: #e6a100; }
+}
+.name-final {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(2.4rem, 9dvh, 5rem);
+  color: #2e7d32;
+  text-align: center;
+  animation: pop 0.4s ease;
+}

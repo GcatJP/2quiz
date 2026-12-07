@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 18b Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 18b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const YN = ["Yes, I do.", "No, I don't."];
+      const ask = (q, img) => ({ q: q, img: img, answers: YN, correct: "any" });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Do you play tennis?",
+        steps: [
+          {
+            type: "spell",
+            label: "Round 1",
+            en: "Spell the word!",
+            caption: "Spell the word!",
+            items: [
+              { word: "cook", img: "cook.png" },
+              { word: "book", img: "book.png" },
+              { word: "foot", img: "foot.png" },
+              { word: "look" },
+              { word: "drink", img: "drink.png" },
+            ],
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Answer the question!",
+            count: 6,
+            items: [
+              ask("Do you listen to the radio?", "listen.png"),
+              ask("Do you drink coffee?", "drink.png"),
+              ask("Do you play tennis?", "play.png"),
+              ask("Do you live in Antarctica?", "home2.png"),
+              ask("Do you cook soup?", "cook.png"),
+              ask("Do you live in Japan?", "home2.png"),
+              ask("Do you want a pet?", "want.png"),
+              ask("Do you read comics?", "read.png"),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

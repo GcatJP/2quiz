@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 14a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 14a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // other = the wrong word that is added as an extra tile
+      const PEOPLE = [
+        { id: "mom", other: "dad" },
+        { id: "dad", other: "mom" },
+        { id: "brother", other: "sister" },
+        { id: "sister", other: "brother" },
+        { id: "grandma", other: "grandpa" },
+        { id: "grandpa", other: "grandma" },
+        { id: "friend", other: "teacher" },
+        { id: "teacher", other: "friend" },
+      ];
+      const VOCAB = PEOPLE.map((p) => ({ id: p.id, label: p.id }));
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "This is my dad.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: VOCAB,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Make the sentence!",
+            caption: "Make the sentence!",
+            count: 6,
+            items: PEOPLE.map((p) => ({
+              text: "This is my " + p.id + ".",
+              img: p.id + ".png",
+              extras: [p.other],
+            })),
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

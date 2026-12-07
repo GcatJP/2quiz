@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 18a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 18a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const YN = ["Yes, I do.", "No, I don't."];
+      const ask = (q, img) => ({ q: q, img: img, answers: YN, correct: "any" });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Do you drink juice?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: [
+              { id: "drink", label: "drink" },
+              { id: "cook", label: "cook" },
+              { id: "want", label: "want" },
+              { id: "read", label: "read" },
+              { id: "do", label: "do" },
+              { id: "listen", label: "listen to" },
+            ],
+            faces: "image",
+            cols: 3,
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Answer the question!",
+            count: 6,
+            items: [
+              ask("Do you drink juice?", "drink.png"),
+              ask("Do you eat pizza?", "eat.png"),
+              ask("Do you want a cake?", "want.png"),
+              ask("Do you do homework?", "do.png"),
+              ask("Do you listen to music?", "listen.png"),
+              ask("Do you cook rice?", "cook.png"),
+              ask("Do you read books?", "read.png"),
+              ask("Do you watch TV?", "watch.png"),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

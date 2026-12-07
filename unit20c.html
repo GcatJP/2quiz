@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 20c Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // ---- question builders for Round 2 ----
+      // build  = make the sentence (extras = a wrong tile added to the sentence)
+      // choose = pick one of the answer buttons (correct: number of the right button, or "any")
+      // num    = hear a number, tap one of 4 cards
+      const YES_NO = ["Yes, it is.", "No, it isn't."];
+      const build = (text, img, extras) => ({
+        kind: "build",
+        text: text,
+        img: img,
+        extras: extras,
+      });
+      const doYou = (q, img) => ({
+        kind: "choose",
+        q: q,
+        img: img,
+        answers: ["Yes, I do.", "No, I don't."],
+        correct: "any",
+      });
+      const whats = (id, a, b) => ({
+        kind: "choose",
+        q: "What's that?",
+        img: id + ".png",
+        answers: ["It's " + a + ".", "It's " + b + "."],
+        correct: 0,
+      });
+      const isThat = (id, label, yes) => ({
+        kind: "choose",
+        q: "Is that " + label + "?",
+        img: id + ".png",
+        answers: YES_NO,
+        correct: yes ? 0 : 1,
+      });
+      const isThis = (id, w, yes) => ({
+        kind: "choose",
+        q: "Is this " + w + "?",
+        img: id + ".png",
+        answers: YES_NO,
+        correct: yes ? 0 : 1,
+      });
+      const num = (n) => ({ kind: "num", n: n });
+      const NUMBERS = [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        30, 40, 50, 60, 70, 80, 90, 100, 25, 48, 65, 99,
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review · Units 11-18",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            count: 6,
+            cols: 3,
+            faces: "image",
+            items: [
+              { id: "colored", label: "a colored pencil" },
+              { id: "case", label: "a pencil case" },
+              { id: "airplane", label: "an airplane" },
+              { id: "bike2", label: "a bike" },
+              { id: "grandma", label: "grandma" },
+              { id: "grandpa", label: "grandpa" },
+              { id: "fast", label: "fast" },
+              { id: "slow", label: "slow" },
+              { id: "home2", label: "live in" },
+              { id: "play", label: "play" },
+              { id: "do", label: "do" },
+              { id: "listen", label: "listen to" },
+            ],
+          },
+          {
+            type: "mixed",
+            label: "Round 2",
+            en: "Make the sentence or answer the question!",
+            caption: "Make the sentence!",
+            count: 6,
+            numbers: NUMBERS,
+            items: [
+              build("I have a notebook.", "notebook.png"),
+              build("I don't have a pencil case.", "case.png"),
+              doYou("Do you have a pencil?", "pencil.png"),
+              whats("bus", "a bus", "a bike"),
+              isThat("bike2", "a bike", true),
+              isThat("truck", "a train", false),
+              build("This is my grandma.", "grandma.png", ["grandpa"]),
+              build("Is this your sister?", "sister.png", ["brother"]),
+              build("Is this your grandpa?", "grandpa.png", ["grandma"]),
+              build("It's fast.", "fast.png", ["slow"]),
+              isThis("slow", "slow", true),
+              isThis("long", "short", false),
+              num(12),
+              num(65),
+              build("I draw a picture.", "draw.png"),
+              build("I live in the jungle.", "home2.png"),
+              doYou("Do you read comics?", "read.png"),
+              doYou("Do you live in Japan?", "home2.png"),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

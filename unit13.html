@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 13 Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* the phrases are long, so make the answer buttons smaller on this quiz */
+      .pill {
+        font-size: clamp(1.2rem, 3.6dvh, 2.3rem) !important;
+        padding: clamp(16px, 3dvh, 30px) 16px !important;
+        line-height: 1.25;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 13 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // The 10 phrases from pages 54-55.  wrong = phrases that are safe to show as the wrong choice.
+      const PHRASES = [
+        {
+          id: "start",
+          t: "Let's start.",
+          wrong: ["goodbye", "finished", "toilet"],
+        },
+        {
+          id: "book-please",
+          t: "Can I have your book, please.",
+          wrong: ["toilet", "goodbye", "page"],
+        },
+        {
+          id: "getpencils",
+          t: "Get your pencils, please.",
+          wrong: ["page", "goodbye", "toilet"],
+        },
+        {
+          id: "put-away",
+          t: "Put away your things, please.",
+          wrong: ["start", "page", "toilet"],
+        },
+        {
+          id: "goodbye",
+          t: "It's goodbye time.",
+          wrong: ["toilet", "start", "page"],
+        },
+        {
+          id: "forgot",
+          t: "I forgot my book.",
+          wrong: ["goodbye", "start", "toilet"],
+        },
+        {
+          id: "toilet",
+          t: "Can I go to the bathroom, please.",
+          wrong: ["getpencils", "start", "goodbye"],
+        },
+        {
+          id: "finished",
+          t: "I finished.",
+          wrong: ["start", "toilet", "put-away"],
+        },
+        {
+          id: "page",
+          t: "What page?",
+          wrong: ["put-away", "goodbye", "finished"],
+        },
+        {
+          id: "pencilplease",
+          t: "Can I have a pencil, please.",
+          wrong: ["goodbye", "toilet", "start"],
+        },
+      ];
+
+      // one picture + two phrases (the right one and a random wrong one)
+      const ITEMS = PHRASES.map((p) => {
+        const wrongId = p.wrong[Math.floor(Math.random() * p.wrong.length)];
+        const other = PHRASES.find((x) => x.id === wrongId);
+        return { img: p.id + ".png", answers: [p.t, other.t], correct: 0 };
+      });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Classroom English",
+        steps: [
+          {
+            type: "choose",
+            label: "Classroom English",
+            en: "Which phrase fits the picture?",
+            caption: "Which phrase fits the picture?",
+            count: 6,
+            items: ITEMS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

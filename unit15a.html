@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 15a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 15a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // other = the opposite word, added as the wrong extra tile
+      const WORDS = [
+        { id: "big", other: "small", start: "It's" },
+        { id: "small", other: "big", start: "This is" },
+        { id: "long", other: "short", start: "It's" },
+        { id: "short", other: "long", start: "This is" },
+        { id: "fast", other: "slow", start: "It's" },
+        { id: "slow", other: "fast", start: "This is" },
+        { id: "easy", other: "difficult", start: "It's" },
+        { id: "difficult", other: "easy", start: "This is" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "It's big. This is small.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: WORDS.map((w) => ({ id: w.id, label: w.id })),
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Make the sentence!",
+            caption: "Make the sentence!",
+            count: 6,
+            items: WORDS.map((w) => ({
+              text: w.start + " " + w.id + ".",
+              img: w.id + ".png",
+              extras: [w.other],
+            })),
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

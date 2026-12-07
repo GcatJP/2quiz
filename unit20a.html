@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 20a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 20a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // ---- question builders for Round 2 ----
+      // build  = make the sentence (extras = a wrong tile added to the sentence)
+      // choose = pick one of the answer buttons (correct: number of the right button, or "any")
+      // num    = hear a number, tap one of 4 cards
+      const YES_NO = ["Yes, it is.", "No, it isn't."];
+      const build = (text, img, extras) => ({
+        kind: "build",
+        text: text,
+        img: img,
+        extras: extras,
+      });
+      const doYou = (q, img) => ({
+        kind: "choose",
+        q: q,
+        img: img,
+        answers: ["Yes, I do.", "No, I don't."],
+        correct: "any",
+      });
+      const whats = (id, a, b) => ({
+        kind: "choose",
+        q: "What's that?",
+        img: id + ".png",
+        answers: ["It's " + a + ".", "It's " + b + "."],
+        correct: 0,
+      });
+      const isThat = (id, label, yes) => ({
+        kind: "choose",
+        q: "Is that " + label + "?",
+        img: id + ".png",
+        answers: YES_NO,
+        correct: yes ? 0 : 1,
+      });
+      const isThis = (id, w, yes) => ({
+        kind: "choose",
+        q: "Is this " + w + "?",
+        img: id + ".png",
+        answers: YES_NO,
+        correct: yes ? 0 : 1,
+      });
+      const num = (n) => ({ kind: "num", n: n });
+      const NUMBERS = [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        30, 40, 50, 60, 70, 80, 90, 100, 25, 48, 65, 99,
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review · Units 11-18",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            count: 6,
+            cols: 3,
+            faces: "image",
+            items: [
+              { id: "pen", label: "a pen" },
+              { id: "textbook", label: "a textbook" },
+              { id: "car", label: "a car" },
+              { id: "boat", label: "a boat" },
+              { id: "mom", label: "mom" },
+              { id: "dad", label: "dad" },
+              { id: "big", label: "big" },
+              { id: "small", label: "small" },
+              { id: "eat", label: "eat" },
+              { id: "watch", label: "watch" },
+              { id: "drink", label: "drink" },
+              { id: "cook", label: "cook" },
+            ],
+          },
+          {
+            type: "mixed",
+            label: "Round 2",
+            en: "Make the sentence or answer the question!",
+            caption: "Make the sentence!",
+            count: 6,
+            numbers: NUMBERS,
+            items: [
+              build("I have a pen.", "pen.png"),
+              build("I don't have a ruler.", "ruler.png"),
+              doYou("Do you have a notebook?", "notebook.png"),
+              whats("car", "a car", "a truck"),
+              isThat("boat", "a boat", true),
+              isThat("bus", "a car", false),
+              build("This is my mom.", "mom.png", ["dad"]),
+              build("Is this your dad?", "dad.png", ["mom"]),
+              build("This is my friend.", "friend.png", ["teacher"]),
+              build("It's big.", "big.png", ["small"]),
+              isThis("small", "small", true),
+              isThis("short", "long", false),
+              num(7),
+              num(30),
+              build("I eat pizza.", "eat.png"),
+              build("I play soccer.", "play.png"),
+              doYou("Do you drink juice?", "drink.png"),
+              doYou("Do you listen to music?", "listen.png"),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

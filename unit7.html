@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 7 Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 7 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "The Alphabet",
+        steps: [
+          {
+            type: "letterWord",
+            label: "Round 1",
+            en: "Listen to the letters. Make a 3-letter word!",
+            caption: "Listen and tap the letter!",
+            count: 1, // how many words each time (picked from the 10 below)
+            items: [
+              { word: "cat", img: "cat.png" },
+              { word: "bag", img: "bag.png" },
+              { word: "ten", img: "ten.png" },
+              { word: "six", img: "six.png" },
+              { word: "pin", img: "pin.png" },
+              { word: "jam", img: "jam.png" },
+              { word: "red", img: "red.png" },
+              { word: "dog", img: "dog.png" },
+              { word: "sun", img: "sun.png" },
+              { word: "box", img: "box.png" },
+            ],
+          },
+          {
+            type: "letterWord",
+            label: "Round 2",
+            en: "Listen to the letters. Make a 4-letter word!",
+            caption: "Listen and tap the letter!",
+            count: 1,
+            items: [
+              { word: "pink", img: "pink.png" },
+              { word: "frog", img: "frog.png" },
+              { word: "desk", img: "desk.png" },
+              { word: "swim", img: "swim.png" },
+              { word: "drum", img: "drum.png" },
+              { word: "hand", img: "hand.png" },
+              { word: "tent", img: "tent.png" },
+              { word: "milk", img: "milk.png" },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

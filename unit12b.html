@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 12b Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 12b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const VEHICLES = [
+        { id: "car", label: "a car" },
+        { id: "boat", label: "a boat" },
+        { id: "truck", label: "a truck" },
+        { id: "train", label: "a train" },
+        { id: "airplane", label: "an airplane" },
+        { id: "bike2", label: "a bike" },
+        { id: "bullet", label: "a bullet train" },
+        { id: "bus", label: "a bus" },
+      ];
+      const YN = ["Yes, it is.", "No, it isn't."];
+      // What's that? -> two answers, the first is correct
+      const whats = (id, a, b) => ({
+        q: "What's that?",
+        img: id + ".png",
+        answers: ["It's " + a + ".", "It's " + b + "."],
+        correct: 0,
+      });
+      // Is that ...? -> shows picture "id"; yes = true if the picture matches the question
+      const isThat = (id, label, yes) => ({
+        q: "Is that " + label + "?",
+        img: id + ".png",
+        answers: YN,
+        correct: yes ? 0 : 1,
+      });
+
+      const have = (label) => ({
+        q: "Do you have " + label + "?",
+        answers: ["Yes, I do.", "No, I don't."],
+        correct: "any",
+      });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Is that a train? Yes, it is.",
+        steps: [
+          {
+            type: "sentence",
+            label: "Round 1 · Part A",
+            en: "Make the sentence!",
+            caption: "Make the sentence!",
+            items: [
+              { text: "What's that?" },
+              { text: "It's a boat.", img: "boat.png" },
+              { text: "Is that a train?", img: "train.png" },
+              { text: "Yes, it is." },
+              { text: "No, it isn't." },
+            ],
+          },
+          {
+            type: "spell",
+            label: "Round 1 · Part B",
+            en: "Spell the word!",
+            caption: "Spell the word!",
+            items: [
+              { word: "car", img: "car.png" },
+              { word: "jar" },
+              { word: "star" },
+              { word: "shark" },
+              { word: "park" },
+            ],
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Choose the answer!",
+            count: 6,
+            items: [
+              isThat("car", "a car", true),
+              isThat("boat", "a boat", true),
+              isThat("bike2", "a bike", true),
+              isThat("truck", "a train", false),
+              isThat("bus", "a bike", false),
+              isThat("car", "a boat", false),
+              whats("bus", "a bus", "a truck"),
+              whats("bullet", "a bullet train", "an airplane"),
+              whats("bike2", "a bike", "a bus"),
+              whats("train", "a train", "a car"),
+              { ...have("a bike"), img: "bike2.png" },
+              { ...have("a car"), img: "car.png" },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

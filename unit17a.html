@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 17a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 17a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const VERBS = [
+        { id: "eat", label: "eat" },
+        { id: "watch", label: "watch" },
+        { id: "go", label: "go to" },
+        { id: "draw", label: "draw" },
+        { id: "home2", label: "live in" },
+        { id: "play", label: "play" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I eat pizza.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: VERBS,
+            faces: "image",
+            cols: 3,
+          },
+          {
+            type: "sentence",
+            label: "Round 2",
+            en: "Make the sentence!",
+            caption: "Make the sentence!",
+            count: 6,
+            items: [
+              { text: "I eat pizza.", img: "eat.png" },
+              { text: "I eat cake.", img: "eat.png" },
+              { text: "I play soccer.", img: "play.png" },
+              { text: "I play tennis.", img: "play.png" },
+              { text: "I watch TV.", img: "watch.png" },
+              { text: "I draw a cat.", img: "draw.png" },
+              { text: "I go to school.", img: "go.png" },
+              { text: "I live in Japan.", img: "home2.png" },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

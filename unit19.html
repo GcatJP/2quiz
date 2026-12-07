@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 19 Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* word tiles for ordering days and months (wider than the picture tiles) */
+      .ord .dnd-q {
+        height: clamp(56px, 11dvh, 100px);
+      }
+      .ord .dz {
+        width: 100%;
+        height: clamp(60px, 11dvh, 96px);
+      }
+      .ord .dnd-pill {
+        width: auto;
+        height: clamp(56px, 10dvh, 86px);
+        padding: 0 clamp(14px, 1.8vw, 28px);
+        font-size: clamp(1.1rem, 2.2vw, 1.8rem);
+      }
+      .ord .dz .dnd-pill.placed {
+        padding: 0 4px;
+        font-size: clamp(0.9rem, 1.9vw, 1.6rem);
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 19 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Days and Months",
+        steps: [
+          {
+            type: "order",
+            label: "Round 1",
+            en: "Put the days in order!",
+            caption: "Put the days in order!",
+            names: [
+              "Sunday",
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+            ],
+            start: 1,
+          },
+          {
+            type: "order",
+            label: "Round 2",
+            en: "Put the months in order!",
+            caption: "Put the months in order!",
+            // one of these two is chosen at random each time
+            sets: [
+              {
+                names: [
+                  "January",
+                  "February",
+                  "March",
+                  "April",
+                  "May",
+                  "June",
+                  "July",
+                ],
+                start: 1,
+              },
+              {
+                names: [
+                  "August",
+                  "September",
+                  "October",
+                  "November",
+                  "December",
+                ],
+                start: 8,
+              },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

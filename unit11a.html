@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 11a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 11a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const ITEMS = [
+        { id: "pen", label: "a pen" },
+        { id: "textbook", label: "a textbook" },
+        { id: "notebook", label: "a notebook" },
+        { id: "ruler", label: "a ruler" },
+        { id: "colored", label: "a colored pencil" },
+        { id: "page-marker", label: "a page marker" },
+        { id: "case", label: "a pencil case" },
+        { id: "sharpener", label: "a pencil sharpener" },
+      ];
+
+      // "I have a pen." + picture -> Yes (picture matches) or No (it doesn't)
+      const TF = [];
+      ITEMS.forEach((t, k) => {
+        TF.push({
+          q: "I have " + t.label + ".",
+          img: t.id + ".png",
+          answers: ["Yes", "No"],
+          correct: 0,
+        });
+        const other =
+          ITEMS[
+            (k + 1 + Math.floor(Math.random() * (ITEMS.length - 1))) %
+              ITEMS.length
+          ];
+        TF.push({
+          q: "I have " + t.label + ".",
+          img: other.id + ".png",
+          answers: ["Yes", "No"],
+          correct: 1,
+        });
+      });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I have a pen.",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: ITEMS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Is it true? Yes or no?",
+            count: 6,
+            items: TF,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

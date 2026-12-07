@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 11b Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 11b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const ITEMS = [
+        { id: "pen", label: "a pen" },
+        { id: "textbook", label: "a textbook" },
+        { id: "notebook", label: "a notebook" },
+        { id: "ruler", label: "a ruler" },
+        { id: "colored", label: "a colored pencil" },
+        { id: "page-marker", label: "a page marker" },
+        { id: "case", label: "a pencil case" },
+        { id: "sharpener", label: "a pencil sharpener" },
+      ];
+
+      const YN = ["Yes, I do.", "No, I don't."];
+      const have = (id, label) => ({
+        q: "Do you have " + label + "?",
+        img: id + ".png",
+        answers: YN,
+        correct: "any",
+      });
+      const mine = (id, noun) => ({
+        q: "Tap the true sentence!",
+        img: id + ".png",
+        answers: ["I have " + noun + ".", "I don't have " + noun + "."],
+        correct: "any",
+      });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "I don't have a ruler.",
+        steps: [
+          {
+            type: "sentence",
+            label: "Round 1",
+            en: "Make the sentence!",
+            caption: "Make the sentence!",
+            items: [
+              { text: "I have a pen.", img: "pen.png" },
+              { text: "I don't have a ruler.", img: "ruler.png" },
+              { text: "Do you have a notebook?", img: "notebook.png" },
+              { text: "Yes, I do." },
+              { text: "No, I don't." },
+            ],
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Answer the question!",
+            count: 6,
+            items: [
+              have("ruler", "a ruler"),
+              have("pencil", "a pencil"),
+              have("notebook", "a notebook"),
+              have("bag", "a bag"),
+              have("textbook", "a textbook"),
+              have("case", "a pencil case"),
+              mine("pen", "a pen"),
+              mine("ruler", "a ruler"),
+              mine("notebook", "a notebook"),
+              mine("textbook", "a textbook"),
+              mine("sharpener", "a pencil sharpener"),
+              mine("page-marker", "a page marker"),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

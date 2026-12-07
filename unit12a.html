@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 12a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 12a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const VEHICLES = [
+        { id: "car", label: "a car" },
+        { id: "boat", label: "a boat" },
+        { id: "truck", label: "a truck" },
+        { id: "train", label: "a train" },
+        { id: "airplane", label: "an airplane" },
+        { id: "bike2", label: "a bike" },
+        { id: "bullet", label: "a bullet train" },
+        { id: "bus", label: "a bus" },
+      ];
+      const YN = ["Yes, it is.", "No, it isn't."];
+      // What's that? -> two answers, the first is correct
+      const whats = (id, a, b) => ({
+        q: "What's that?",
+        img: id + ".png",
+        answers: ["It's " + a + ".", "It's " + b + "."],
+        correct: 0,
+      });
+      // Is that ...? -> shows picture "id"; yes = true if the picture matches the question
+      const isThat = (id, label, yes) => ({
+        q: "Is that " + label + "?",
+        img: id + ".png",
+        answers: YN,
+        correct: yes ? 0 : 1,
+      });
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "What's that?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: VEHICLES,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Choose the answer!",
+            count: 6,
+            items: [
+              whats("car", "a car", "a truck"),
+              whats("boat", "a boat", "a bus"),
+              whats("truck", "a truck", "a car"),
+              whats("airplane", "an airplane", "a boat"),
+              whats("bike2", "a bike", "a car"),
+              whats("train", "a train", "a boat"),
+              isThat("boat", "a boat", true),
+              isThat("truck", "a truck", true),
+              isThat("train", "a train", true),
+              isThat("airplane", "a boat", false),
+              isThat("bus", "a car", false),
+              isThat("boat", "a truck", false),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
