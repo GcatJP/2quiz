@@ -525,3 +525,507 @@ h1.page-title::after { right: 22px; }
   body { padding-top: 72px; }
   .back-btn { top: 10px; left: 10px; padding: 5px 12px; font-size: 0.85rem; }
 }
+/* ============================================================
+   iPad landscape: make the quiz fill almost the whole screen
+   (paste at the very END of quiz.css)
+   ============================================================ */
+html,
+body {
+  height: 100dvh;
+  overflow: hidden;
+}
+body {
+  min-height: 0;
+  padding: 8px 12px 14px;
+  justify-content: flex-start;
+}
+body::before {
+  height: 80px;
+  background-size: 160px 80px;
+}
+h1.page-title {
+  font-size: clamp(1.1rem, 3.4dvh, 1.7rem);
+  padding: 2px 30px;
+  margin: 8px 0 12px;
+  border-width: 3px;
+  box-shadow: 0 4px 0 var(--wood-shadow);
+}
+h1.page-title::before,
+h1.page-title::after {
+  top: -8px;
+  height: 8px;
+}
+.back-btn {
+  top: 8px;
+  left: 10px;
+}
+
+/* the panel takes all the remaining space */
+#app {
+  flex: 1;
+  min-height: 0;
+  max-width: none;
+  padding: 14px 18px 18px;
+  display: flex;
+  flex-direction: column;
+}
+.screen {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+/* title / intro / results screens sit in the middle */
+.screen > :first-child {
+  margin-top: auto;
+}
+.screen > :last-child {
+  margin-bottom: auto;
+}
+
+/* progress bar */
+.hud {
+  font-size: 1.15rem;
+  margin-bottom: 12px;
+}
+.bar {
+  height: 18px;
+}
+
+/* Sami and Kevin */
+.heroes {
+  gap: 16px;
+  margin-bottom: 14px;
+}
+.hero {
+  height: clamp(90px, 25dvh, 210px);
+  max-width: 22%;
+}
+.mid {
+  max-width: 640px;
+}
+
+/* prompt card */
+.prompt {
+  padding: 14px 18px;
+  gap: 10px 16px;
+}
+.prompt-word {
+  font-size: clamp(2.4rem, 9dvh, 4.5rem);
+}
+.prompt-cap {
+  font-size: clamp(1rem, 2.6dvh, 1.4rem);
+}
+.round-btn {
+  width: clamp(52px, 8dvh, 72px);
+  height: clamp(52px, 8dvh, 72px);
+  font-size: 1.6rem;
+}
+.blob {
+  height: clamp(70px, 15dvh, 130px);
+}
+.blob.big {
+  height: clamp(110px, 24dvh, 210px);
+}
+
+/* Round 1 color boxes fill the rest of the screen */
+.gem-grid {
+  flex: 1;
+  min-height: 0;
+  grid-auto-rows: minmax(0, 1fr);
+  gap: clamp(10px, 1.6vw, 18px);
+  margin-top: 0;
+}
+.flip {
+  aspect-ratio: auto;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+}
+.face {
+  border-radius: 18px;
+}
+.face.back img {
+  max-width: 70%;
+  max-height: 70%;
+}
+
+/* jumbles: centered in the space under the characters */
+.bottom {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-top: 0;
+}
+.jumble {
+  width: 100%;
+  gap: clamp(24px, 6dvh, 56px);
+}
+.slots,
+.pool {
+  gap: clamp(10px, 1.6vw, 18px);
+}
+.slot {
+  min-width: clamp(70px, 9vw, 120px);
+  height: clamp(60px, 10dvh, 92px);
+  font-size: clamp(1.5rem, 4.6dvh, 2.6rem);
+  border-radius: 16px;
+}
+.tile {
+  height: clamp(60px, 10dvh, 92px);
+  font-size: clamp(1.5rem, 4.6dvh, 2.6rem);
+  padding: 0 clamp(20px, 3vw, 36px);
+}
+.letters .slot {
+  min-width: clamp(56px, 7vw, 86px);
+  padding: 0;
+}
+.letters .tile {
+  width: clamp(60px, 8vw, 92px);
+  padding: 0;
+}
+
+/* answer buttons side by side */
+.pills {
+  grid-template-columns: 1fr 1fr;
+  max-width: 900px;
+  gap: clamp(16px, 3vw, 32px);
+  margin: 0 auto;
+}
+.pill {
+  font-size: clamp(1.6rem, 5dvh, 2.8rem);
+  padding: clamp(16px, 3dvh, 28px) 12px;
+}
+
+/* intro / title screens */
+.sign {
+  padding: clamp(14px, 3dvh, 28px) 20px;
+}
+.sign-title {
+  font-size: clamp(1.8rem, 6dvh, 3.2rem);
+}
+.sign-en {
+  font-size: clamp(1.2rem, 3.4dvh, 2rem);
+}
+.sign-jp {
+  font-size: clamp(1rem, 2.6dvh, 1.4rem);
+}
+.wood.big {
+  font-size: clamp(1.5rem, 4.6dvh, 2.4rem);
+  padding: 14px 48px;
+}
+.btn-row {
+  margin-top: clamp(18px, 4dvh, 36px);
+}
+
+/* results */
+.big-title {
+  font-size: clamp(2.2rem, 8dvh, 4rem);
+}
+.score {
+  font-size: clamp(3.5rem, 14dvh, 7rem);
+}
+.stars {
+  font-size: clamp(2.4rem, 7dvh, 4rem);
+}
+.result-msg {
+  font-size: clamp(1.1rem, 3dvh, 1.7rem);
+}
+/* ============================================================
+   BIGGER TEXT + BUTTONS (paste at the very END of quiz.css)
+   ============================================================ */
+
+/* top strip */
+h1.page-title {
+  font-size: clamp(1.4rem, 4.4dvh, 2.2rem);
+  padding: 2px 40px;
+}
+.back-btn {
+  font-size: 1.3rem;
+  padding: 10px 22px;
+  border-radius: 18px;
+}
+
+/* progress bar */
+.hud {
+  font-size: 1.5rem;
+  gap: 16px;
+}
+.bar {
+  height: 24px;
+  border-width: 4px;
+}
+
+/* prompt card (color word, speaker button, captions) */
+.prompt {
+  padding: 18px 26px;
+  gap: 12px 22px;
+}
+.prompt-word {
+  font-size: clamp(3rem, 12dvh, 6rem);
+}
+.prompt-cap {
+  font-size: clamp(1.3rem, 3.4dvh, 1.9rem);
+}
+.round-btn {
+  width: clamp(64px, 10dvh, 92px);
+  height: clamp(64px, 10dvh, 92px);
+  font-size: 2rem;
+}
+.tick {
+  width: 56px;
+  height: 56px;
+  font-size: 1.9rem;
+  border-width: 4px;
+}
+.face.back .tick {
+  width: 36%;
+  height: 36%;
+  font-size: clamp(1.4rem, 5dvh, 2.6rem);
+}
+
+/* word and letter tiles + slots */
+.slot {
+  min-width: clamp(90px, 11vw, 150px);
+  height: clamp(76px, 13dvh, 120px);
+  font-size: clamp(2rem, 6.4dvh, 3.6rem);
+  border-width: 4px;
+}
+.tile {
+  height: clamp(76px, 13dvh, 120px);
+  font-size: clamp(2rem, 6.4dvh, 3.6rem);
+  padding: 0 clamp(26px, 3.6vw, 46px);
+  border-radius: 18px;
+}
+.letters .slot {
+  min-width: clamp(72px, 9vw, 110px);
+}
+.letters .tile {
+  width: clamp(76px, 10vw, 118px);
+  padding: 0;
+}
+.jumble {
+  gap: clamp(28px, 7dvh, 64px);
+}
+
+/* answer buttons in Round 2 */
+.pill {
+  font-size: clamp(2rem, 6.6dvh, 3.8rem);
+  padding: clamp(22px, 4.2dvh, 40px) 14px;
+  border-radius: 22px;
+}
+
+/* title and intro screens */
+.sign {
+  padding: clamp(18px, 4dvh, 36px) 28px;
+}
+.sign-title {
+  font-size: clamp(2.4rem, 8dvh, 4.4rem);
+}
+.sign-en {
+  font-size: clamp(1.6rem, 4.6dvh, 2.6rem);
+}
+.sign-jp {
+  font-size: clamp(1.3rem, 3.4dvh, 1.9rem);
+  line-height: 1.6;
+}
+.wood.big {
+  font-size: clamp(2rem, 6dvh, 3.2rem);
+  padding: 18px 64px;
+  border-radius: 20px;
+}
+
+/* congratulations screen */
+.big-title {
+  font-size: clamp(3rem, 10dvh, 5.2rem);
+}
+.score {
+  font-size: clamp(4.5rem, 18dvh, 9rem);
+}
+.score-label {
+  font-size: clamp(1.2rem, 3dvh, 1.8rem);
+}
+.stars {
+  font-size: clamp(3rem, 9dvh, 5rem);
+}
+.result-msg {
+  font-size: clamp(1.5rem, 4dvh, 2.4rem);
+}
+.results .wood {
+  font-size: clamp(1.5rem, 4.4dvh, 2.4rem);
+  padding: 14px 40px;
+}
+/* picture boxes (Round 1 with objects) */
+.face.front img {
+  max-width: 80%;
+  max-height: 80%;
+  object-fit: contain;
+}
+.face.back.labeled {
+  flex-direction: column;
+  gap: 6px;
+}
+.face.back.labeled img {
+  max-width: 72%;
+  max-height: 58%;
+}
+.face.back .lbl {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 3.6dvh, 2rem);
+  color: var(--ink);
+  text-align: center;
+  padding: 0 6px;
+}
+.face.back.labeled .tick {
+  width: 30%;
+  height: 30%;
+}
+/* ============================================================
+   drag and drop rounds (units 1a, 1b)
+   ============================================================ */
+.dnd {
+  --pill: clamp(70px, 12dvh, 130px);
+}
+.dnd .hero {
+  height: clamp(60px, 13dvh, 120px);
+}
+.dnd .heroes {
+  margin-bottom: 8px;
+}
+.dnd .prompt {
+  padding: 8px 18px;
+}
+.dnd-board {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--cols, 8), minmax(0, 1fr));
+  gap: clamp(8px, 1.4vw, 18px);
+  align-items: center;
+}
+.dnd-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+.dnd-q {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: clamp(90px, 20dvh, 190px);
+  background: #fff;
+  border: 4px solid var(--wood-dark);
+  border-radius: 16px;
+  box-shadow: 0 4px 0 var(--wood-shadow);
+  padding: 6px;
+  cursor: pointer;
+}
+.dnd-img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.dnd-word {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1.8rem, 6dvh, 3.6rem);
+  color: var(--ink);
+}
+.dnd-fallback {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-align: center;
+}
+.dz {
+  width: var(--pill);
+  height: var(--pill);
+  border: 4px dashed #8d6e3f;
+  border-radius: 16px;
+  background: rgba(78, 47, 20, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.15s, transform 0.15s;
+}
+.dz.over {
+  background: rgba(255, 213, 79, 0.55);
+  border-color: #e6a100;
+  transform: scale(1.08);
+}
+.dz.bad {
+  background: rgba(230, 72, 58, 0.35);
+  border-color: var(--wrong);
+}
+.dz.full {
+  border-style: solid;
+  border-color: var(--correct);
+  background: #e8f5e9;
+}
+.dnd-tray {
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 1.6vw, 22px);
+  padding: 10px 0 4px;
+}
+.dnd-pill {
+  width: var(--pill);
+  height: var(--pill);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  touch-action: none;
+  -webkit-touch-callout: none;
+  cursor: grab;
+}
+.dnd-pill.is-text {
+  font-size: clamp(2.4rem, 7.4dvh, 4.4rem);
+}
+.dnd-pill.is-img {
+  background: #fffdf0;
+}
+.dnd-pimg {
+  max-width: 82%;
+  max-height: 82%;
+  object-fit: contain;
+  pointer-events: none;
+  -webkit-user-drag: none;
+}
+.dnd-pill.lifted {
+  opacity: 0.25;
+}
+.dnd-pill.ghost {
+  position: fixed;
+  z-index: 100;
+  pointer-events: none;
+  transform: scale(1.12) rotate(-4deg);
+  box-shadow: 0 12px 20px rgba(0, 0, 0, 0.35);
+}
+.dz .dnd-pill.placed {
+  width: 100%;
+  height: 100%;
+  cursor: default;
+  touch-action: auto;
+  box-shadow: none;
+}
+.dnd-card .tick {
+  right: -6px;
+  top: -8px;
+  bottom: auto;
+  width: clamp(30px, 5dvh, 46px);
+  height: clamp(30px, 5dvh, 46px);
+  font-size: clamp(1rem, 3dvh, 1.6rem);
+  border-width: 3px;
+}

@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 6a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 6a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // n = how many are in the plural picture (tigers.png, monkeys.png ...), as in the book
+      const ANIMALS = [
+        { id: "tiger", w: "tigers", n: 2 },
+        { id: "monkey", w: "monkeys", n: 2 },
+        { id: "elephant", w: "elephants", n: 3 },
+        { id: "zebra", w: "zebras", n: 5 },
+        { id: "hippo", w: "hippos", n: 2 },
+        { id: "bear", w: "bears", n: 4 },
+        { id: "giraffe", w: "giraffes", n: 3 },
+        { id: "alligator", w: "alligators", n: 2 },
+      ];
+      const HOWMANY = ANIMALS.map((a) => ({
+        id: a.id,
+        img: a.w + ".png",
+        w: a.w,
+        n: a.n,
+      }));
+      const SINGLE = ANIMALS.map((a) => ({ id: a.id, label: "1 " + a.id }));
+      const PLURAL = ANIMALS.map((a) => ({ id: a.w, label: a.n + " " + a.w }));
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "How many monkeys?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1 · Part A",
+            en: "Listen and tap the picture!",
+            items: SINGLE,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "pick",
+            label: "Round 1 · Part B",
+            en: "Listen and tap the pictures!",
+            items: PLURAL,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "howmany",
+            label: "Round 2",
+            en: "How many?",
+            items: HOWMANY,
+            count: 6,
+            question: "How many {w}?",
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

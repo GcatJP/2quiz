@@ -29,20 +29,20 @@
       ];
 
       Quiz.start({
+        imgPath: "images/",
         subtitle: "What color is this?",
         steps: [
           {
             type: "pick",
             label: "Round 1",
             en: "Listen and tap the color!",
-            jp: "きいて、その いろを タップしよう！",
             colors: COLORS,
           },
           {
             type: "colorSentence",
             label: "Round 2",
             en: "Make the sentence!",
-            jp: "ぶんを つくって、こたえを えらぼう！",
+
             colors: COLORS,
             count: 6,
             question: "What color is this?",

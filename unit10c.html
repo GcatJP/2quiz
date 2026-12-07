@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 10c Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 10c Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // ---- helpers for Round 2 questions (correct: answer number, or "any" = both are fine) ----
+      const YN = ["Yes, it is.", "No, it isn't."];
+      const color = (id, other) => ({
+        q: "What color is this?",
+        img: id + ".png",
+        answers: ["It's " + id + ".", "It's " + other + "."],
+        correct: 0,
+      });
+      const what = (id, a, b) => ({
+        q: "What's this?",
+        img: id + ".png",
+        answers: ["It's " + a + ".", "It's " + b + "."],
+        correct: 0,
+      });
+      const weather = (id, other) => ({
+        q: "How's the weather?",
+        img: id + ".png",
+        answers: ["It's " + id + ".", "It's " + other + "."],
+        correct: 0,
+      });
+      const isIt = (id, w, yes) => ({
+        q: "Is it " + w + "?",
+        img: id + ".png",
+        answers: YN,
+        correct: yes ? 0 : 1,
+      });
+      const isThis = (id, label, yes) => ({
+        q: "Is this " + label + "?",
+        img: id + ".png",
+        answers: YN,
+        correct: yes ? 0 : 1,
+      });
+      const many = (w, n, wrongN) => ({
+        q: "How many " + w + "?",
+        img: w + ".png",
+        answers: [n + " " + w + ".", wrongN + " " + w + "."],
+        correct: 0,
+      });
+      const like = (q, a, b) => ({ q: q, answers: [a, b], correct: "any" });
+      const LIKE_YN = ["Yes, I do.", "No, I don't."];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Review · Units 2-9",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            count: 6,
+            cols: 3,
+            faces: "image",
+            items: [
+              { id: "brown", label: "brown" },
+              { id: "purple", label: "purple" },
+              { id: "clock", label: "a clock" },
+              { id: "book", label: "a book" },
+              { id: "windy", label: "windy" },
+              { id: "hot", label: "hot" },
+              { id: "strawberry", label: "a strawberry" },
+              { id: "kiwi", label: "a kiwi" },
+              { id: "hippo", label: "a hippo" },
+              { id: "bear", label: "a bear" },
+              { id: "tomato", label: "a tomato" },
+              { id: "turtle", label: "a turtle" },
+            ],
+          },
+          {
+            type: "choose",
+            label: "Round 2",
+            en: "Choose the answer!",
+            count: 6,
+            items: [
+              color("black", "white"),
+              color("green", "brown"),
+              what("desk", "a desk", "a book"),
+              what("eraser", "an eraser", "a pencil"),
+              weather("cloudy", "windy"),
+              isIt("rainy", "sunny", false),
+              isThis("kiwi", "a kiwi", true),
+              isThis("strawberry", "an orange", false),
+              many("bears", 4, 5),
+              many("alligators", 2, 3),
+              like("Do you like carrots?", LIKE_YN[0], LIKE_YN[1]),
+              like(
+                "What animal do you like?",
+                "I like tigers.",
+                "I like monkeys.",
+              ),
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

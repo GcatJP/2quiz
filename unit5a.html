@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 5a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 5a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const FRUITS = [
+        { id: "apple", label: "an apple", w: "an apple" },
+        { id: "pineapple", label: "a pineapple", w: "a pineapple" },
+        { id: "orange", label: "an orange", w: "an orange" },
+        { id: "melon", label: "a melon", w: "a melon" },
+        { id: "strawberry", label: "a strawberry", w: "a strawberry" },
+        { id: "banana", label: "a banana", w: "a banana" },
+        { id: "peach", label: "a peach", w: "a peach" },
+        { id: "watermelon", label: "a watermelon", w: "a watermelon" },
+        { id: "lemon", label: "a lemon", w: "a lemon" },
+        { id: "cherry", label: "a cherry", w: "a cherry" },
+        { id: "grape", label: "a grape", w: "a grape" },
+        { id: "kiwi", label: "a kiwi", w: "a kiwi" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Is this a banana?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: FRUITS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "yesno",
+            label: "Round 2",
+            en: "Answer the question!",
+            items: FRUITS,
+            count: 6,
+            answers: "yes",
+            question: "Is this {w}?",
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

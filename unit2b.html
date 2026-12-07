@@ -29,25 +29,25 @@
       ];
 
       Quiz.start({
+        imgPath: "images/",
         subtitle: "It's red. / It's pink.",
         steps: [
           {
             type: "sentence",
             label: "Round 1 · Part A",
             en: "Make the sentence!",
-            jp: "ことばを ならべて ぶんを つくろう！",
-            caption: "Make the sentence!  ぶんを つくろう！",
+            caption: "Make the sentence!",
             items: [
-              { text: "It's red.", img: "red.png" },
-              { text: "It's pink.", img: "pink.png" },
+              { text: "It's red.", img: "red.png", extras: ["it's"] },
+              { text: "It's pink.", img: "pink.png", extras: ["it's"] },
             ],
           },
           {
             type: "spell",
             label: "Round 1 · Part B",
             en: "Spell the word!",
-            jp: "もじを タップして ことばを つくろう！",
-            caption: "Spell the word!  つづりを つくろう！",
+
+            caption: "Spell the word!",
             items: [
               { word: "It's" },
               { word: "red", img: "red.png" },
@@ -58,7 +58,7 @@
             type: "colorSentence",
             label: "Round 2",
             en: "Make the sentence!",
-            jp: "ぶんを つくって、こたえを えらぼう！",
+
             colors: COLORS,
             count: 6,
             question: "What color is this?",

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 9a Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 9a Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const PETS = [
+        { id: "cat", label: "a cat" },
+        { id: "dog", label: "a dog" },
+        { id: "fish", label: "a fish" },
+        { id: "turtle", label: "a turtle" },
+        { id: "hamster", label: "a hamster" },
+        { id: "bird", label: "a bird" },
+        { id: "rabbit", label: "a rabbit" },
+        { id: "bug", label: "a bug" },
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "What pet do you like?",
+        steps: [
+          {
+            type: "pick",
+            label: "Round 1",
+            en: "Listen and tap the picture!",
+            items: PETS,
+            faces: "image",
+            cols: 4,
+          },
+          {
+            type: "answer",
+            label: "Round 2",
+            en: "Answer the questions!",
+            items: [
+              {
+                q: "What pet do you like?",
+                answers: [
+                  "I like cats.",
+                  "I like dogs.",
+                  "I like fish.",
+                  "I like birds.",
+                ],
+              },
+              {
+                q: "What fruit do you like?",
+                answers: [
+                  "I like apples.",
+                  "I like melons.",
+                  "I like grapes.",
+                  "I like peaches.",
+                ],
+              },
+              {
+                q: "What color do you like?",
+                answers: [
+                  "I like red.",
+                  "I like blue.",
+                  "I like green.",
+                  "I like pink.",
+                ],
+              },
+              {
+                q: "What animal do you like?",
+                answers: [
+                  "I like tigers.",
+                  "I like monkeys.",
+                  "I like zebras.",
+                  "I like bears.",
+                ],
+              },
+              {
+                q: "What vegetable do you like?",
+                answers: [
+                  "I like carrots.",
+                  "I like tomatoes.",
+                  "I like onions.",
+                  "I like pumpkins.",
+                ],
+              },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

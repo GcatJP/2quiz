@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 9b Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 9b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Big letters and spaces!",
+        steps: [
+          {
+            type: "sentence",
+            label: "Round 1 · Part A",
+            en: "Make the sentence! Use big letters.",
+            caption: "Make the sentence!",
+            items: [
+              { text: "My name is Sami." },
+              { text: "I live in Tokyo." },
+              { text: "What pet do you like?" },
+              { text: "I like bugs.", img: "bug.png" },
+            ],
+          },
+          {
+            type: "spell",
+            label: "Round 1 · Part B",
+            en: "Spell the word!",
+            caption: "Spell the word!",
+            items: [
+              { word: "fish", img: "fish.png" },
+              { word: "shop" },
+              { word: "ship" },
+              { word: "dish" },
+            ],
+          },
+          {
+            type: "answer",
+            label: "Round 2",
+            en: "Answer the questions!",
+            items: [
+              {
+                q: "Do you like dogs?",
+                img: "dog.png",
+                answers: ["Yes, I do.", "No, I don't."],
+              },
+              {
+                q: "Do you like lemons?",
+                img: "lemon.png",
+                answers: ["Yes, I do.", "No, I don't."],
+              },
+              {
+                q: "What animal do you like?",
+                answers: [
+                  "I like dogs.",
+                  "I like tigers.",
+                  "I like monkeys.",
+                  "I like bears.",
+                ],
+              },
+              {
+                q: "What fruit do you like?",
+                answers: [
+                  "I like apples.",
+                  "I like melons.",
+                  "I like grapes.",
+                  "I like peaches.",
+                ],
+              },
+            ],
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
