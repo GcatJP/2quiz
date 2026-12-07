@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 2b Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 2b Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      const COLORS = [
+        { id: "red", label: "red", hex: "#e53935" },
+        { id: "yellow", label: "yellow", hex: "#fdd835" },
+        { id: "pink", label: "pink", hex: "#f48fb1" },
+        { id: "green", label: "green", hex: "#66bb6a" },
+        { id: "orange", label: "orange", hex: "#fb8c00" },
+        { id: "purple", label: "purple", hex: "#9575cd" },
+        { id: "blue", label: "blue", hex: "#42a5f5" },
+        { id: "brown", label: "brown", hex: "#8d6e63" },
+        { id: "white", label: "white", hex: "#ffffff" },
+        { id: "black", label: "black", hex: "#212121" },
+      ];
+
+      Quiz.start({
+        subtitle: "It's red. / It's pink.",
+        steps: [
+          {
+            type: "sentence",
+            label: "Round 1 · Part A",
+            en: "Make the sentence!",
+            jp: "ことばを ならべて ぶんを つくろう！",
+            caption: "Make the sentence!  ぶんを つくろう！",
+            items: [
+              { text: "It's red.", img: "red.png" },
+              { text: "It's pink.", img: "pink.png" },
+            ],
+          },
+          {
+            type: "spell",
+            label: "Round 1 · Part B",
+            en: "Spell the word!",
+            jp: "もじを タップして ことばを つくろう！",
+            caption: "Spell the word!  つづりを つくろう！",
+            items: [
+              { word: "It's" },
+              { word: "red", img: "red.png" },
+              { word: "pink", img: "pink.png" },
+            ],
+          },
+          {
+            type: "colorSentence",
+            label: "Round 2",
+            en: "Make the sentence!",
+            jp: "ぶんを つくって、こたえを えらぼう！",
+            colors: COLORS,
+            count: 6,
+            question: "What color is this?",
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

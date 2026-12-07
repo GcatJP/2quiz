@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <link rel="apple-touch-icon" href="/images/home2.png" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta
+      name="apple-mobile-web-app-status-bar-style"
+      content="black-translucent"
+    />
+    <meta name="apple-mobile-web-app-title" content="Island Quiz 2" />
+    <meta name="theme-color" content="#2f8a38" />
+
+    <title>Adventure Island 2 Quiz</title>
+    <style>
+      :root {
+        --wood-light: #c08a52;
+        --wood: #8d5a2b;
+        --wood-dark: #4e2f14;
+        --wood-shadow: #3b2210;
+        --white: #fffdf8;
+        --leaves: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cg fill='%23ffffff' fill-opacity='.06'%3E%3Cpath d='M20 40C40 0 80 10 70 50 50 70 25 60 20 40Z'/%3E%3Cpath d='M100 110C130 80 165 100 150 140 125 155 105 140 100 110Z'/%3E%3Cpath d='M10 130C25 105 55 115 50 145 35 158 15 150 10 130Z'/%3E%3C/g%3E%3C/svg%3E");
+        --vine: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='120'%3E%3Cpath d='M0 10C40 24 80 0 120 12S200 24 240 10' fill='none' stroke='%23144d1c' stroke-width='8' stroke-linecap='round'/%3E%3Cpath d='M50 16C42 46 58 68 50 100' fill='none' stroke='%23236b2c' stroke-width='4' stroke-linecap='round'/%3E%3Cpath d='M172 18C180 42 164 64 172 90' fill='none' stroke='%23236b2c' stroke-width='4' stroke-linecap='round'/%3E%3Cg fill='%2343a047' stroke='%231b5e20' stroke-width='1.5'%3E%3Cellipse cx='40' cy='54' rx='12' ry='6' transform='rotate(-30 40 54)'/%3E%3Cellipse cx='60' cy='76' rx='12' ry='6' transform='rotate(30 60 76)'/%3E%3Cellipse cx='50' cy='104' rx='9' ry='5' transform='rotate(-20 50 104)'/%3E%3Cellipse cx='182' cy='46' rx='12' ry='6' transform='rotate(30 182 46)'/%3E%3Cellipse cx='162' cy='68' rx='12' ry='6' transform='rotate(-30 162 68)'/%3E%3Cellipse cx='172' cy='94' rx='9' ry='5' transform='rotate(20 172 94)'/%3E%3Cellipse cx='112' cy='22' rx='11' ry='5' transform='rotate(40 112 22)'/%3E%3Cellipse cx='14' cy='22' rx='11' ry='5' transform='rotate(-40 14 22)'/%3E%3C/g%3E%3C/svg%3E");
+      }
+
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100dvh;
+        overflow: hidden;
+        font-family: "Trebuchet MS", "Verdana", sans-serif;
+        background-color: #2f8a38;
+        background-image:
+          var(--leaves),
+          radial-gradient(
+            circle at 15% 8%,
+            rgba(255, 245, 157, 0.35),
+            transparent 45%
+          ),
+          linear-gradient(180deg, #1f6a2c 0%, #2f8a38 45%, #1b5226 100%);
+        background-size:
+          160px 160px,
+          auto,
+          auto;
+      }
+
+      /* hanging vines along the top */
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 72px;
+        background: var(--vine) repeat-x left top / 144px 72px;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      /* layout */
+      .wrap {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-direction: column;
+        height: 100dvh;
+        padding: max(6px, env(safe-area-inset-top, 6px))
+          max(12px, env(safe-area-inset-right, 12px))
+          max(8px, env(safe-area-inset-bottom, 8px))
+          max(12px, env(safe-area-inset-left, 12px));
+      }
+
+      /* header: Kevin - title - Sami */
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: clamp(6px, 2vw, 18px);
+        flex-shrink: 0;
+        padding: 4px 0 10px;
+      }
+      h1 {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(22px, 5.2vw, 46px);
+        color: #fff3c4;
+        text-shadow: 0 3px 0 var(--wood-shadow);
+        background: linear-gradient(180deg, var(--wood-light), var(--wood));
+        border: 4px solid var(--wood-dark);
+        border-radius: 14px;
+        padding: 4px clamp(12px, 3vw, 28px);
+        box-shadow: 0 5px 0 var(--wood-shadow);
+        white-space: nowrap;
+        text-align: center;
+      }
+      .title-icon {
+        height: clamp(44px, 10vw, 86px);
+        width: auto;
+        max-width: 22vw;
+        object-fit: contain;
+      }
+
+      /* grid: portrait 5 columns x 8 rows (38 buttons) */
+      .grid {
+        flex: 1;
+        display: grid;
+        gap: clamp(6px, 1.5vw, 14px);
+        min-height: 0;
+        grid-template-columns: repeat(5, 1fr);
+        grid-template-rows: repeat(8, 1fr);
+      }
+
+      /* landscape iPad: 8 columns x 5 rows */
+      @media (orientation: landscape) and (min-width: 927px) {
+        .grid {
+          grid-template-columns: repeat(8, 1fr);
+          grid-template-rows: repeat(5, 1fr);
+        }
+      }
+
+      /* wooden unit buttons */
+      .unit-btn {
+        width: 100%;
+        height: 100%;
+        background:
+          repeating-linear-gradient(
+            94deg,
+            rgba(0, 0, 0, 0.07) 0 3px,
+            rgba(255, 255, 255, 0.05) 3px 8px
+          ),
+          linear-gradient(180deg, var(--wood-light), var(--wood));
+        color: #fff8e1;
+        text-shadow: 0 2px 0 var(--wood-shadow);
+        border: 3px solid var(--wood-dark);
+        border-radius: clamp(10px, 2vw, 18px);
+        box-shadow:
+          0 4px 0 var(--wood-shadow),
+          inset 0 2px 0 rgba(255, 255, 255, 0.25);
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(18px, 4.2vw, 34px);
+        font-weight: bold;
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition:
+          transform 0.1s,
+          box-shadow 0.1s;
+      }
+      .unit-btn:active {
+        transform: translateY(3px);
+        box-shadow:
+          0 1px 0 var(--wood-shadow),
+          inset 0 2px 0 rgba(255, 255, 255, 0.25);
+      }
+
+      /* rotate message */
+      .rotate-msg {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: linear-gradient(to bottom, #2f8a38, #1b5226);
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        gap: 16px;
+        z-index: 100;
+      }
+      .rotate-msg p {
+        font-family:
+          "Chalkboard SE", "Comic Sans MS", "Segoe Print", sans-serif;
+        font-size: clamp(18px, 4vw, 28px);
+        color: var(--white);
+        text-align: center;
+        padding: 0 20px;
+      }
+      @media (orientation: landscape) and (max-width: 926px) {
+        .wrap {
+          display: none;
+        }
+        .rotate-msg {
+          display: flex;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="rotate-msg">
+      <p>🔄 Please rotate your device to portrait mode!</p>
+    </div>
+
+    <div class="wrap">
+      <div class="header">
+        <img src="images/kevin1.png" class="title-icon" alt="" />
+        <h1>Adventure Island 2</h1>
+        <img src="images/sami1.png" class="title-icon" alt="" />
+      </div>
+
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <script>
+      // each label opens quiz<label>.html  (e.g. "2a" -> quiz2a.html)
+      const UNITS = [
+        "1a",
+        "1b",
+        "1c",
+        "2a",
+        "2b",
+        "3a",
+        "3b",
+        "4",
+        "5a",
+        "5b",
+        "6a",
+        "6b",
+        "7",
+        "8a",
+        "8b",
+        "9a",
+        "9b",
+        "10a",
+        "10b",
+        "10c",
+        "11a",
+        "11b",
+        "12a",
+        "12b",
+        "13",
+        "14a",
+        "14b",
+        "15a",
+        "15b",
+        "16",
+        "17a",
+        "17b",
+        "18a",
+        "18b",
+        "19",
+        "20a",
+        "20b",
+        "20c",
+      ];
+
+      const grid = document.getElementById("grid");
+      UNITS.forEach((u) => {
+        const a = document.createElement("a");
+        a.className = "unit-btn";
+        a.href = "quiz" + u + ".html";
+        a.textContent = u;
+        grid.appendChild(a);
+      });
+    </script>
+  </body>
+</html>
