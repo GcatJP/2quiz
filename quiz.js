@@ -464,6 +464,7 @@ const Quiz = (() => {
   function runDrag(st, done) {
     const items = draw(st);
     const topIsImg = st.top === "img";
+        const textBoth = st.top === "text";
     const s = screen("dnd");
     const h = hud(s, st.label, items.length);
     h.set(0);
@@ -490,7 +491,7 @@ const Quiz = (() => {
     items.forEach((it) => {
       const card = el("div", "dnd-card");
       const q = el("div", "dnd-q");
-      q.append(topIsImg ? picture(it, "dnd-img") : el("div", "dnd-word", it.text));
+          q.append(topIsImg ? picture(it, "dnd-img") : el("div", "dnd-word", it.text));
       q.addEventListener("click", () => say(it.say || it.id));
       const dz = el("div", "dz");
       dz.dataset.id = it.id;
@@ -566,8 +567,9 @@ const Quiz = (() => {
 
     // bottom row: the pieces to drag, in random order
     shuffle(items).forEach((it) => {
-      const p = el("div", "wood dnd-pill" + (topIsImg ? " is-text" : " is-img"));
-      if (topIsImg) p.textContent = it.text;
+           const p = el("div", "wood dnd-pill" + (topIsImg || textBoth ? " is-text" : " is-img"));
+      if (textBoth) p.textContent = it.pill;
+      else if (topIsImg) p.textContent = it.text;
       else p.append(picture(it, "dnd-pimg"));
       p.dataset.id = it.id;
       p.addEventListener("pointerdown", (e) => begin(e, p, it));

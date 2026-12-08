@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 16 Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+  </head>
+  <body>
+    <h1 class="page-title">Unit 16 Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // 32 numbers: 1-20, the tens up to 100, and 25, 48, 65, 99 from page 64
+      const NUMBERS = [
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+        30, 40, 50, 60, 70, 80, 90, 100, 25, 48, 65, 99,
+      ];
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Numbers",
+        steps: [
+          {
+            type: "number",
+            label: "Numbers",
+            en: "Listen and tap the number!",
+            caption: "Listen and tap the number!",
+            count: 8,
+            numbers: NUMBERS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>

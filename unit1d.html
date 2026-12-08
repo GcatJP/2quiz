@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
+    <title>Unit 1d Quiz | Adventure Island 2</title>
+    <link rel="stylesheet" href="quiz.css" />
+    <style>
+      /* bigger letters on the top cards */
+      .dnd-word {
+        font-size: clamp(3rem, 12dvh, 6rem);
+        line-height: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 class="page-title">Unit 1d Quiz</h1>
+    <a class="back-btn" href="index.html">← Back</a>
+    <div id="app"></div>
+    <script src="quiz.js"></script>
+    <script>
+      // how each letter is said by the voice
+      const NAMES = {
+        a: "ay",
+        b: "bee",
+        c: "see",
+        d: "dee",
+        e: "ee",
+        f: "eff",
+        g: "jee",
+        h: "aitch",
+        i: "eye",
+        j: "jay",
+        k: "kay",
+        l: "el",
+        m: "em",
+        n: "en",
+        o: "oh",
+        p: "pee",
+        q: "cue",
+        r: "are",
+        s: "ess",
+        t: "tee",
+        u: "you",
+        v: "vee",
+        w: "double you",
+        x: "ex",
+        y: "why",
+        z: "zee",
+      };
+      const LETTERS = "abcdefghijklmnopqrstuvwxyz".split("").map((l) => ({
+        id: l,
+        text: l, // small letter (top row)
+        pill: l.toUpperCase(), // capital letter (drag it)
+        say: NAMES[l],
+      }));
+
+      Quiz.start({
+        imgPath: "images/",
+        subtitle: "Aa Bb Cc",
+        steps: [
+          {
+            type: "drag",
+            top: "text",
+            pool: "letters", // both rounds share a pool, so round 2 has different letters
+            perRound: 6,
+            label: "Round 1",
+            en: "Drag the capital letter to the small letter!",
+            caption: "Drag the capital letter to the small letter!",
+            items: LETTERS,
+          },
+          {
+            type: "drag",
+            top: "text",
+            pool: "letters",
+            perRound: 6,
+            label: "Round 2",
+            en: "Drag the capital letter to the small letter!",
+            caption: "Drag the capital letter to the small letter!",
+            items: LETTERS,
+          },
+        ],
+      });
+    </script>
+  </body>
+</html>
