@@ -61,7 +61,7 @@ const Quiz = (() => {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
       u.lang = "en-US";
-      u.rate = 0.8;
+      u.rate = 0.6;
       u.pitch = 1.1;
       const v = speechSynthesis.getVoices().find((x) => x.lang.replace("_", "-") === "en-US");
       if (v) u.voice = v;
