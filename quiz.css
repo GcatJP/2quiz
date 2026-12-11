@@ -1091,4 +1091,126 @@ h1.page-title {
   color: #2e7d32;
   text-align: center;
   animation: pop 0.4s ease;
+}/* ============================================================
+   player count screen, player banner, next-player pop-up
+   ============================================================ */
+.player-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(14px, 3vw, 28px);
+  width: 100%;
+  max-width: 720px;
+  margin: clamp(14px, 3dvh, 30px) auto 0;
+}
+.player-grid .wood {
+  font-size: clamp(2rem, 7dvh, 4rem);
+  padding: clamp(10px, 2.4dvh, 26px) 10px;
+  border-radius: 22px;
+  animation: none;
+}
+.player-grid .wood.more {
+  font-size: clamp(1.4rem, 4.6dvh, 2.6rem);
+}
+
+.screen > .player-banner {
+  margin-top: 0;
+  align-self: center;
+  flex: 0 0 auto;
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1.2rem, 3.4dvh, 2rem);
+  color: #fff;
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+  padding: 2px 28px;
+  margin-bottom: 8px;
+  border: 3px solid var(--wood-dark);
+  border-radius: 999px;
+  box-shadow: 0 3px 0 var(--wood-shadow);
+}
+
+.turn-pop {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.55);
+}
+.turn-box {
+  background: #fff;
+  border: 6px solid var(--wood-dark);
+  border-radius: 28px;
+  box-shadow: 0 8px 0 var(--wood-shadow);
+  padding: clamp(24px, 6dvh, 56px) clamp(36px, 8vw, 96px);
+  text-align: center;
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  animation: pop 0.35s ease;
+}
+.turn-title {
+  font-size: clamp(2.4rem, 9dvh, 5rem);
+  color: #e65100;
+}
+.turn-num {
+  font-size: clamp(1.8rem, 6dvh, 3.4rem);
+  color: #1e6fbf;
+  margin-top: 6px;
+}
+
+.player-stars {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 14px;
+  margin: 4px 0 6px;
+}
+.pstar {
+  font-family: var(--font-chalk);
+  font-weight: 700;
+  font-size: clamp(1rem, 2.6dvh, 1.6rem);
+  background: #fff8d6;
+  border: 3px solid #e6a100;
+  border-radius: 999px;
+  padding: 2px 14px;
+  animation: pop 0.5s ease backwards;
+}/* ============================================================
+   results screen: fit everything on screen (incl. player stars)
+   ============================================================ */
+.screen.results {
+  overflow-y: auto;
+}
+.results .big-title {
+  font-size: clamp(2rem, 7dvh, 4rem);
+  margin: 0 0 4px;
+}
+.results .heroes {
+  margin-bottom: 4px;
+}
+.results .hero {
+  height: clamp(60px, 16dvh, 160px);
+}
+.results .score {
+  font-size: clamp(2.6rem, 11dvh, 6rem);
+}
+.results .score-label {
+  font-size: clamp(1rem, 2.4dvh, 1.4rem);
+}
+.results .stars {
+  font-size: clamp(2rem, 6dvh, 3.4rem);
+  margin: 0;
+}
+.results .player-stars {
+  margin: 2px 0;
+}
+.results .result-msg {
+  font-size: clamp(1.2rem, 3.4dvh, 2rem);
+  margin: 0;
+}
+.results .btn-row {
+  margin-top: 8px;
+}
+.results .wood {
+  font-size: clamp(1.2rem, 3.6dvh, 2rem);
+  padding: 8px 32px;
 }
